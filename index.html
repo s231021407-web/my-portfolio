@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+/* App container */
+.app {
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: #1e293b;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Gauge (simple bar) */
+.bar {
+    width: 100%;
+    height: 25px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: green;
+    transition: 0.5s;
+}
+
+/* Text */
+.status {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* Slider */
+input {
+    width: 100%;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <h2>💧 Water Level App</h2>
+
+    <div class="card">
+
+        <!-- Gauge bar -->
+        <div class="bar">
+            <div class="fill" id="fill"></div>
+        </div>
+
+        <!-- Status -->
+        <div class="status" id="status">Level: 0 (SAFE)</div>
+
+        <!-- Control -->
+        <input type="range" min="0" max="600" value="0" id="slider">
+
+    </div>
+
+</div>
+
+<script>
+
+const fill = document.getElementById("fill");
+const status = document.getElementById("status");
+const slider = document.getElementById("slider");
+
+function update(level) {
+
+    let percent = (level / 600) * 100;
+    fill.style.width = percent + "%";
+
+    if (percent <= 25) {
+        fill.style.background = "green";
+        status.innerHTML = `Level: ${level} (SAFE)`;
+    }
+    else if (percent <= 50) {
+        fill.style.background = "yellow";
+        status.innerHTML = `Level: ${level} (WARNING)`;
+    }
+    else {
+        fill.style.background = "red";
+        status.innerHTML = `Level: ${level} (DANGER)`;
+    }
+}
+
+slider.addEventListener("input", () => {
+    update(slider.value);
+});
+
+// start
+update(0);
+
+</script>
+
+</body>
+</html>
